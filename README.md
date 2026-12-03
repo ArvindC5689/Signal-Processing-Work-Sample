@@ -64,7 +64,7 @@ I considered three approaches for measuring similarity:
 - Mean Squared Error (MSE)
 - Mean Absolute Error (MAE)
 
-### Why I Did Not Use Pearson Correlation
+### Why I Didn't Use Pearson Correlation
 
 I decided not to use Pearson correlation for two main reasons.
 
@@ -118,7 +118,7 @@ The next step is to convert the minimum error for each reference into a set of m
 Each error is first converted into a weight by taking its inverse:
 
 ```text
-weight = 1 / (error + epsilon)
+weight = 1 / (error + offset)
 ```
 
 The weights are then normalized so that they add up to `1`:
@@ -127,7 +127,7 @@ The weights are then normalized so that they add up to `1`:
 probability = weight / sum(all weights)
 ```
 
-Inverse weighting works well here because all of the error values are non-negative, and a smaller error should produce a higher probability. However, an error of exactly zero would cause the inverse weight to become undefined. To prevent this, I add a very small value to each error before taking its inverse. This avoids division by zero while preserving the intended relationship between the errors and probabilities.
+Inverse weighting works well here because all of the error values are non-negative, and a smaller error should produce a higher probability. However, an error of exactly zero would cause the inverse weight to become undefined. To prevent this, I add a very small offset value to each error before taking its inverse. This avoids division by zero while preserving the intended relationship between the errors and probabilities.
 
 I also considered other options suggested by AI, including softmax. Those approaches introduced additional complexity that did not seem necessary at this stage. Since this project is a prototype, I prioritized a simple method that produces reasonable results over building a more comprehensive probability model immediately.
 
